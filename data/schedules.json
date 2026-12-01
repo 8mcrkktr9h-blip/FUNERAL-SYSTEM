@@ -1,0 +1,6 @@
+[
+  { "id": 1, "user_id": 2, "shift": "Morning (8AM-2PM)", "chapel_id": 1, "role": "Service Coordinator" },
+  { "id": 2, "user_id": 4, "shift": "Afternoon (2PM-8PM)", "chapel_id": 2, "role": "Funeral Director" },
+  { "id": 3, "user_id": 3, "shift": "Evening (6PM-12AM)", "chapel_id": 4, "role": "Logistics Manager" },
+  { "id": 4, "user_id": 1, "shift": "Morning (8AM-2PM)", "chapel_id": 3, "role": "Family Support" }
+]

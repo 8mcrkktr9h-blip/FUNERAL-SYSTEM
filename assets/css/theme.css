@@ -1,0 +1,344 @@
+/*
+ * FIS theme — one set of design tokens and shared components for every page.
+ *
+ * Loaded by includes/header.php right after style.css. Base palette = the "New Reservation" modal and the
+ * Pick-up Contract settings page (dark green primary, gold accent and section dividers, light gray inputs).
+ *
+ *   1. Tokens (:root)             colours, font, type scale, spacing, radii, shadows
+ *   2. Legacy aliases             the variable names style.css already uses now point at the tokens
+ *   3. Base                       body, headings, form controls inherit the system font
+ *   4. Shared components          page header, section title, labels, inputs, buttons, badges, cards,
+ *                                 modals, tables — for the shared classes in style.css
+ *   5. Page normalisation         page-specific classes that do the same job (svc-btn-gold, sched-btn-primary,
+ *                                 fs-btn, …). Scoped under #fis (the .dashboard-layout wrapper) so these win over
+ *                                 the page's own <style> block, which loads later. Colours, radius and type only —
+ *                                 sizes and layout stay as each page defines them.
+ *
+ * Print templates (SOA, invoice, contracts, dispatch sheet) open in their own window and keep their own styles.
+ */
+
+/* ── 1. Tokens ─────────────────────────────────────────────────────────── */
+:root {
+    /* Colours */
+    --color-primary: #1F332E;           /* dark green: primary buttons, heading accents, primary icon */
+    --color-primary-hover: #2A453E;
+    --color-primary-soft: #EEF5F3;      /* selected rows, light green panels */
+    --color-accent: #D4A90A;            /* gold: section dividers, highlights */
+    --color-accent-ink: #8A6D0B;        /* gold text on light backgrounds (eyebrows, pending chips) */
+    --color-accent-soft: #E3C766;       /* gold text on dark green */
+    --color-text-primary: #1D1D1F;
+    --color-text-secondary: #3A3A3C;
+    --color-text-muted: #6E6E73;
+    --color-border: #E3DED6;
+    --color-border-strong: #D7CFC2;
+    --color-background: #F4F2EE;        /* page background */
+    --color-surface: #FFFFFF;           /* cards, modals */
+    --color-surface-muted: #FAFAF8;     /* table headers, quiet panels */
+    --color-input-bg: rgba(118, 118, 128, 0.12);
+    --color-danger: #E5484D;
+    --color-danger-ink: #A1261B;
+    --color-danger-soft: rgba(229, 72, 77, 0.12);
+    --color-success: #18794E;
+    --color-success-soft: rgba(48, 164, 108, 0.14);
+    --color-warning: #8A6D0B;
+    --color-warning-soft: rgba(201, 162, 39, 0.16);
+    --color-info: #0B5A85;
+    --color-info-soft: rgba(11, 111, 164, 0.12);
+    --color-neutral-soft: rgba(118, 118, 128, 0.12);
+    --color-focus-ring: rgba(31, 51, 46, 0.28);
+
+    /* Typography: one font for the whole system */
+    --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Segoe UI", system-ui, sans-serif;
+    --fs-xs: 12px;     /* chips, table meta */
+    --fs-sm: 13px;     /* labels, hints, table headers */
+    --fs-base: 15px;   /* body, inputs */
+    --fs-lg: 17px;     /* card and modal titles */
+    --fs-xl: 22px;     /* section headings, big numbers */
+    --fs-2xl: 30px;    /* page titles */
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    /* Spacing scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+
+    /* Radii */
+    --radius-input: 12px;
+    --radius-button: 999px;
+    --radius-chip: 999px;
+    --radius-card: 20px;
+    --radius-modal: 20px;
+
+    /* Shadows */
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+    --shadow-modal: 0 24px 60px -20px rgba(15, 23, 20, 0.35), 0 8px 24px -12px rgba(15, 23, 20, 0.2);
+
+    --input-height: 44px;
+
+    /* ── 2. Legacy aliases (style.css and older pages) ── */
+    --primary-dark: var(--color-primary-hover);
+    --primary-forest: var(--color-primary);
+    --primary-green: var(--color-primary);
+    --brand-blue: var(--color-primary);
+    --primary-gold: var(--color-accent);
+    --bg-light: var(--color-background);
+    --cream-bg: var(--color-background);
+    --white: var(--color-surface);
+    --text-dark: var(--color-text-primary);
+    --text-light: var(--color-text-muted);
+    --border-color: var(--color-border-strong);
+    --success-green: var(--color-success);
+    --danger-red: var(--color-danger);
+    --warning-orange: var(--color-accent);
+    --info-blue: var(--color-info);
+    --shadow: var(--shadow-card);
+    --shadow-lg: var(--shadow-modal);
+    --font-ui: var(--font-family);
+}
+
+/* ── 3. Base ───────────────────────────────────────────────────────────── */
+body {
+    font-family: var(--font-family);
+    color: var(--color-text-primary);
+    background: var(--color-background);
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-family); }
+
+button, input, select, textarea { font-family: inherit; }
+
+.main-content { background: var(--color-background); }
+
+/* ── 4. Shared components ──────────────────────────────────────────────── */
+
+/* Page header: title + subtitle */
+.ui-page-title {
+    margin: 0 0 var(--space-1);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.025em;
+    color: var(--color-text-primary);
+}
+.ui-page-subtitle { margin: 0; font-size: var(--fs-base); color: var(--color-text-muted); }
+.ui-eyebrow { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-accent-ink); }
+
+/* Section header with the gold underline (as in the New Reservation modal) */
+.form-section-title,
+.ui-section-title {
+    margin: 18px 0 var(--space-2);
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--color-accent);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+    color: var(--color-text-primary);
+}
+
+/* Labels: uppercase, small, muted */
+.form-group label,
+.ui-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+/* Inputs, selects, textareas */
+.form-control,
+.ui-input {
+    width: 100%;
+    min-height: var(--input-height);
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-input);
+    background-color: var(--color-input-bg);
+    font-size: var(--fs-base);
+    color: var(--color-text-primary);
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+textarea.form-control, textarea.ui-input { min-height: 88px; line-height: 1.5; }
+.form-control::placeholder, .ui-input::placeholder { color: #8E8E93; }
+.form-control:focus,
+.ui-input:focus {
+    outline: none;
+    background-color: var(--color-surface);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(212, 169, 10, 0.18);
+}
+.form-control[readonly], .form-control:disabled, .ui-input[readonly], .ui-input:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+/* Buttons */
+.btn {
+    border-radius: var(--radius-button);
+    font-family: inherit;
+    font-weight: var(--fw-semibold);
+}
+.btn:disabled, .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-focus-ring); }
+.btn-primary { background: var(--color-primary); color: #fff; border: 1px solid var(--color-primary); }
+.btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+.btn-secondary,
+.btn-outline { background: var(--color-surface); color: var(--color-primary); border: 1px solid var(--color-border-strong); box-shadow: none; }
+.btn-secondary:hover:not(:disabled),
+.btn-outline:hover:not(:disabled) { background: var(--color-primary-soft); }
+.btn-danger { background: var(--color-danger); color: #fff; border: 1px solid var(--color-danger); }
+.btn-danger:hover:not(:disabled) { background: var(--color-danger-ink); border-color: var(--color-danger-ink); filter: none; }
+
+/* Badges and status chips */
+.ui-badge,
+.badge,
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 3px 10px;
+    border-radius: var(--radius-chip);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    line-height: 1.5;
+    white-space: nowrap;
+    background: var(--color-neutral-soft);
+    color: var(--color-text-secondary);
+}
+/* Semantic variants: Unpaid / Fee charged → danger, Retrieval only / pending / open → warning,
+   Paid / waived → success, Balance / partially paid → info, cancelled → neutral. */
+.ui-badge-danger, .ui-badge-unpaid, .ui-badge-charged, .status-pending { background: var(--color-danger-soft); color: var(--color-danger-ink); }
+.ui-badge-warning, .ui-badge-retrieval { background: var(--color-warning-soft); color: var(--color-warning); }
+.ui-badge-success, .ui-badge-paid, .status-confirmed { background: var(--color-success-soft); color: var(--color-success); }
+.ui-badge-info, .ui-badge-balance, .status-completed { background: var(--color-info-soft); color: var(--color-info); }
+.ui-badge-neutral, .status-cancelled { background: var(--color-neutral-soft); color: var(--color-text-muted); }
+
+/* Cards */
+.card,
+.ui-card,
+.stat-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+/* Modals */
+.modal-content {
+    border-radius: var(--radius-modal);
+    box-shadow: var(--shadow-modal);
+    background: var(--color-surface);
+}
+.modal-header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.modal-header::after { background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary) 35%, var(--color-accent) 65%, var(--color-accent) 100%); }
+.modal-title { font-size: var(--fs-lg); font-weight: var(--fw-bold); color: var(--color-text-primary); }
+.modal-close { color: var(--color-text-muted); border-radius: 10px; }
+.modal-close:hover { background: var(--color-neutral-soft); border-color: transparent; color: var(--color-text-primary); }
+.modal-close:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-focus-ring); }
+.modal-footer { border-top: 1px solid var(--color-border); }
+
+/* Tables */
+.table th {
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface-muted);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--color-text-muted);
+    border-bottom: 1px solid var(--color-border);
+}
+.table td {
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--fs-base);
+    color: var(--color-text-primary);
+    border-bottom: 1px solid var(--color-border);
+}
+.table tbody tr:hover { background: var(--color-surface-muted); }
+
+/* ── 5. Page normalisation (#fis = .dashboard-layout in includes/header.php) ── */
+
+/* Page titles and subtitles */
+#fis :is(.page-header, .ui-page-header, .sched-page-heading, .pcs-header, .fs-header) :is(h1, h2) {
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.025em;
+    color: var(--color-text-primary);
+}
+#fis :is(.page-header, .ui-page-header, .sched-page-heading, .pcs-header, .fs-header) :is(h1, h2) + p {
+    font-size: var(--fs-base);
+    color: var(--color-text-muted);
+}
+#fis :is(.pcs-eyebrow, .fs-eyebrow) { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-accent-ink); }
+
+/* Section dividers */
+#fis .form-section-title { border-bottom-color: var(--color-accent); color: var(--color-text-primary); }
+
+/* Labels */
+#fis :is(.form-group > label, .pcs-label) {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+/* Inputs: same focus state everywhere */
+#fis :is(.form-control, .pcs-input, .fs-input):focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(212, 169, 10, 0.18);
+}
+#fis :is(.pcs-input, .fs-input) { border-radius: var(--radius-input); background-color: var(--color-input-bg); }
+
+/* Primary buttons (each page had its own green and radius) */
+#fis :is(.btn-primary, .svc-btn-gold, .cm-btn-gold, .dr-footer-btn-primary, .em-btn-primary,
+         .sched-btn-primary, .pcs-btn, .fs-btn:not(.fs-btn-secondary)) {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+    border-radius: var(--radius-button);
+    box-shadow: none;
+}
+#fis :is(.btn-primary, .svc-btn-gold, .cm-btn-gold, .dr-footer-btn-primary, .em-btn-primary,
+         .sched-btn-primary, .pcs-btn, .fs-btn:not(.fs-btn-secondary)):hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+/* Secondary / outline buttons */
+#fis :is(.btn-secondary, .svc-btn-outline, .em-btn-outline, .sched-btn-secondary) {
+    background: var(--color-surface);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-button);
+    box-shadow: none;
+}
+#fis :is(.btn-secondary, .svc-btn-outline, .em-btn-outline, .sched-btn-secondary):hover:not(:disabled) {
+    background: var(--color-primary-soft);
+}
+#fis :is(.svc-btn, .em-btn, .sched-btn, .cm-btn, .dr-footer-btn, .fs-btn, .pcs-btn) { border-radius: var(--radius-button); font-family: inherit; }
+
+/* Danger buttons */
+#fis :is(.btn-danger, .pc-btn-red) { background: var(--color-danger); border-color: var(--color-danger); color: #fff; }
+#fis :is(.btn-danger, .pc-btn-red):hover:not(:disabled) { background: var(--color-danger-ink); border-color: var(--color-danger-ink); }
+
+/* Focus ring for every button */
+#fis :is(.btn, .svc-btn, .em-btn, .sched-btn, .cm-btn, .dr-footer-btn, .fs-btn, .pcs-btn):focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+/* Status chips: one shape, semantic colours */
+#fis :is(.fee-badge, .acct-status, .status-badge) { border-radius: var(--radius-chip); font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+#fis :is(.fee-pending, .acct-open) { background: var(--color-warning-soft); color: var(--color-warning); }
+#fis :is(.fee-charged, .res-card-fee-charged) { background: var(--color-danger-soft); color: var(--color-danger-ink); }
+#fis :is(.fee-waived, .acct-paid) { background: var(--color-success-soft); color: var(--color-success); }
+#fis .acct-partial { background: var(--color-info-soft); color: var(--color-info); }
+#fis .acct-cancelled { background: var(--color-neutral-soft); color: var(--color-text-muted); }
+
+/* Modals and cards that pages restyle */
+#fis .modal-content { border-radius: var(--radius-modal); }
+#fis :is(.pcs-card, .fs-card) { border-radius: var(--radius-card); box-shadow: var(--shadow-card); }

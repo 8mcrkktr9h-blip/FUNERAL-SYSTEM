@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Systemes logo">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#2d4f49"/>
+      <stop offset="100%" stop-color="#17342f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#e6ca92"/>
+      <stop offset="100%" stop-color="#c99a4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="28" fill="#f4efe8"/>
+  <circle cx="80" cy="80" r="54" fill="url(#bg)"/>
+  <path d="M98 46c-15-8-36-6-49 8-11 11-13 29-4 41 7 12 20 17 34 20l15 4c9 3 15 7 15 14 0 11-11 17-24 17-11 0-21-4-31-13" fill="none" stroke="#f7f3ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 114c9 11 23 17 38 17 18 0 31-7 39-19" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 52h42" stroke="#f7f3ee" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <path d="M52 101h46" stroke="#f7f3ee" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+</svg>

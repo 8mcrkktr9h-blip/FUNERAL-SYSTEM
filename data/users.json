@@ -1,0 +1,52 @@
+[
+    {
+        "id": 1,
+        "username": "admin",
+        "password": "$2y$10$yaPrCfGCy3Uf\/uA0m48T7uuSAMRuW3Q0Ry80WH\/sM3blqwfpp7e5a",
+        "email": "admin@eternalbookings.com",
+        "role": "admin",
+        "remember_token": null,
+        "created_at": "2026-01-01 00:00:00",
+        "updated_at": "2026-03-17 12:16:06"
+    },
+    {
+        "id": 2,
+        "username": "employee1",
+        "password": "$2y$10$bFjCd55LXYDvc5D5tryGd.SMjzxUv8b3RJ3kxR00fUEksSw1Amkwi",
+        "email": "employee1@eternalbookings.com",
+        "role": "employee",
+        "remember_token": null,
+        "created_at": "2026-01-01 00:00:00",
+        "updated_at": "2026-03-15 14:08:03"
+    },
+    {
+        "id": 3,
+        "username": "admin_user",
+        "password": "$2y$10$yaPrCfGCy3Uf\/uA0m48T7uuSAMRuW3Q0Ry80WH\/sM3blqwfpp7e5a",
+        "email": "admin.user@eternalbookings.com",
+        "role": "admin",
+        "remember_token": null,
+        "created_at": "2026-01-01 00:00:00",
+        "updated_at": "2026-01-01 00:00:00"
+    },
+    {
+        "id": 4,
+        "username": "employee_user",
+        "password": "$2y$10$bFjCd55LXYDvc5D5tryGd.SMjzxUv8b3RJ3kxR00fUEksSw1Amkwi",
+        "email": "employee.user@eternalbookings.com",
+        "role": "employee",
+        "remember_token": null,
+        "created_at": "2026-01-01 00:00:00",
+        "updated_at": "2026-01-01 00:00:00"
+    },
+    {
+        "id": 5,
+        "username": "Caryl Bigcas",
+        "password": "$2y$10$1XOWduIroC5YYp.T2HFhnOU4Bs84i9yb5VlX\/r5MSyyF9OaLdEEKe",
+        "email": "caryl@gmail.com",
+        "role": "employee",
+        "remember_token": null,
+        "created_at": null,
+        "updated_at": null
+    }
+]

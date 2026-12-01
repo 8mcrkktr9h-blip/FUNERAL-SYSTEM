@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "full_name": "Juan Dela Cruz",
+        "username": "jdelacruz",
+        "email": "juan@eternalbookings.com",
+        "password": "$2y$10$x737olluUOF5QDKN3Wgpxuj",
+        "remember_token": null,
+        "role": "admin",
+        "status": "active",
+        "created_at": "2026-01-01 00:00:00",
+        "updated_at": "2026-03-18 12:20:21"
+    },
+    {
+        "id": 2,
+        "full_name": "Maria Santos",
+        "username": "msantos",
+        "email": "maria@eternalbookings.com",
+        "password": "$2y$10$x737olluUOF5QDKN3Wgpxuj",
+        "remember_token": null,
+        "role": "embalmer",
+        "status": "active",
+        "created_at": "2026-01-01 00:00:00",
+        "updated_at": "2026-03-18 12:20:21"
+    },
+    {
+        "id": 3,
+        "full_name": "Roberto Reyes",
+        "username": "rreyes",
+        "email": "roberto@eternalbookings.c",
+        "password": "$2y$10$x737olluUOF5QDKN3Wgpxuj",
+        "remember_token": null,
+        "role": "driver",
+        "status": "active",
+        "created_at": "2026-01-01 00:00:00",
+        "updated_at": "2026-03-18 12:20:21"
+    },
+    {
+        "id": 4,
+        "full_name": "Ana Lim",
+        "username": "alim",
+        "email": "ana@eternalbookings.com",
+        "password": "$2y$10$x737olluUOF5QDKN3Wgpxuj",
+        "remember_token": null,
+        "role": "employee",
+        "status": "active",
+        "created_at": "2026-01-01 00:00:00",
+        "updated_at": "2026-03-18 12:20:21"
+    },
+    {
+        "id": 5,
+        "full_name": "Carlo Mendoza",
+        "username": "cmendoza",
+        "email": "carlo@eternalbookings.com",
+        "password": "$2y$10$x737olluUOF5QDKN3Wgpxuj",
+        "remember_token": null,
+        "role": "employee",
+        "status": "active",
+        "created_at": "2026-01-01 00:00:00",
+        "updated_at": "2026-03-18 12:20:21"
+    }
+]

@@ -1,0 +1,63 @@
+[
+    {
+        "id": 1,
+        "name": "Traditional Service",
+        "description": "Full traditional funeral service with viewing, ceremony, and burial",
+        "base_price": 25000
+    },
+    {
+        "id": 2,
+        "name": "Memorial Service",
+        "description": "Memorial service without the body present",
+        "base_price": 15000
+    },
+    {
+        "id": 3,
+        "name": "Cremation Service",
+        "description": "Direct cremation service with memorial options",
+        "base_price": 18000
+    },
+    {
+        "id": 4,
+        "name": "Graveside Service",
+        "description": "Simple graveside ceremony",
+        "base_price": 8000
+    },
+    {
+        "id": 5,
+        "name": "Celebration of Life",
+        "description": "Personalized celebration of life ceremony",
+        "base_price": 15000,
+        "updated_at": "2026-03-17 11:15:35"
+    },
+    {
+        "id": 6,
+        "name": "Green Burial",
+        "description": "Environmentally friendly burial service",
+        "base_price": 20000
+    },
+    {
+        "id": 7,
+        "name": "Military Service",
+        "description": "Funeral service with military honors",
+        "base_price": 22000
+    },
+    {
+        "id": 8,
+        "name": "Direct Burial",
+        "description": "Simple direct burial without ceremony",
+        "base_price": 10000
+    },
+    {
+        "id": 9,
+        "name": "Viewing Service",
+        "description": "Viewing service only",
+        "base_price": 5000
+    },
+    {
+        "id": 10,
+        "name": "Full Package Service",
+        "description": "Complete funeral service package with all amenities",
+        "base_price": 35000
+    }
+]

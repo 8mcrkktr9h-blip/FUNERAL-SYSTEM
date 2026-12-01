@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Chapel A (Main)",
+    "capacity": 120,
+    "items_allocated": 6,
+    "status": "available",
+    "next_service": "3:00 PM Today",
+    "note": ""
+  },
+  {
+    "id": 2,
+    "name": "Chapel B (Garden View)",
+    "capacity": 80,
+    "items_allocated": 6,
+    "status": "booked",
+    "next_service": "Service in progress: Johnson Family",
+    "note": ""
+  },
+  {
+    "id": 3,
+    "name": "Chapel C (Small Intimate)",
+    "capacity": 40,
+    "items_allocated": 6,
+    "status": "reserved",
+    "next_service": "Reserved for: Tomorrow 10:00 AM",
+    "note": ""
+  },
+  {
+    "id": 4,
+    "name": "Chapel D (Memorial Hall)",
+    "capacity": 150,
+    "items_allocated": 6,
+    "status": "available",
+    "next_service": "Next service: 6:00 PM Today",
+    "note": ""
+  }
+]

@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>G&M Restaurant | Sign In to Begin</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #FAF3E0;
+            color: #2C2A29;
+            line-height: 1.5;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        /* HEADER WITH G&M RESTAURANT - FIXED AND PERMANENT */
+        .main-header {
+            background: #2C2A29;
+            padding: 20px 40px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            color: #FAF3E0;
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .logo-text p {
+            color: #E67E22;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 3px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Inline Navigation in Header */
+        .header-nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: #E8DDCE;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            padding-bottom: 4px;
+            cursor: pointer;
+        }
+
+        .header-nav a:hover {
+            color: #E67E22;
+            border-bottom: 2px solid #E67E22;
+        }
+
+        /* Logout button styling - elegant and matches restaurant theme */
+        .logout-btn-header {
+            background: rgba(230, 126, 34, 0.15);
+            border: 1px solid #E67E22;
+            color: #E67E22 !important;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem !important;
+            font-weight: 600 !important;
+            transition: all 0.2s ease;
+            margin-left: 5px;
+        }
+
+        .logout-btn-header:hover {
+            background: #E67E22;
+            color: #2C2A29 !important;
+            border-bottom: none !important;
+            transform: translateY(-2px);
+        }
+
+        /* Secondary Nav (sticky bar) */
+        .secondary-nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 20px 20px;
+            background: #FAF3E0;
+            border-bottom: 2px solid #E8DDCE;
+            position: sticky;
+            top: 80px;
+            z-index: 99;
+            flex-wrap: wrap;
+        }
+
+        .secondary-nav a {
+            text-decoration: none;
+            color: #2C2A29;
+            font-weight: bold;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: 0.2s;
+            padding-bottom: 4px;
+            cursor: pointer;
+        }
+
+        .secondary-nav a:hover {
+            color: #E67E22;
+            border-bottom: 2px solid #E67E22;
+        }
+
+        /* Mobile logout link style */
+        .logout-mobile {
+            background: rgba(230, 126, 34, 0.2);
+            padding: 6px 16px;
+            border-radius: 40px;
+            color: #E67E22 !important;
+            font-weight: bold;
+        }
+
+        .logout-mobile:hover {
+            background: #E67E22;
+            color: #2C2A29 !important;
+            border-bottom: none !important;
+        }
+
+        /* LOGIN OVERLAY */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .login-overlay::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&auto=format');
+            background-size: cover;
+            background-position: center;
+            filter: blur(14px);
+            transform: scale(1.08);
+            z-index: -1;
+            opacity: 0.92;
+        }
+
+        .login-modal {
+            background: #FAF3E0;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 40px 35px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+            border: 1px solid #E67E22;
+            animation: fadeInUp 0.5s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-form {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .auth-form.active-form {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-form h2 {
+            font-size: 28px;
+            color: #2C2A29;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .auth-form .gold-text {
+            color: #E67E22;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding: 14px 45px 14px 18px;
+            border-radius: 50px;
+            border: 1px solid #E2D5C5;
+            font-family: 'Georgia', serif;
+            background: #FFFFFF;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .password-wrapper input:focus {
+            outline: none;
+            border-color: #E67E22;
+            box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.2);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.2rem;
+            background: none;
+            border: none;
+            color: #9B8A74;
+            transition: 0.2s;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .toggle-password:hover {
+            color: #E67E22;
+        }
+
+        .auth-form input[type="text"],
+        .auth-form input[type="email"] {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            border-radius: 50px;
+            border: 1px solid #E2D5C5;
+            font-family: 'Georgia', serif;
+            background: #FFFFFF;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .auth-form input:focus {
+            outline: none;
+            border-color: #E67E22;
+            box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.2);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2C2A29;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+            font-family: 'Georgia', serif;
+        }
+
+        .auth-btn:hover {
+            background: #E67E22;
+            transform: translateY(-2px);
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #8B7355;
+        }
+
+        .switch-link {
+            color: #E67E22;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: underline;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        .switch-link:hover {
+            color: #D35400;
+        }
+
+        .error-msg {
+            color: #c94f4f;
+            font-size: 0.8rem;
+            margin-top: -12px;
+            margin-bottom: 12px;
+            display: none;
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .success-msg {
+            color: #2C7A4D;
+            font-size: 0.8rem;
+            margin-top: -12px;
+            margin-bottom: 12px;
+            display: none;
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .main-content {
+            display: none;
+        }
+
+        /* Toast Notification */
+        .toast-notify {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #2C2A29;
+            color: #FAF3E0;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none;
+            font-family: 'Times New Roman', Times, serif;
+            border-left: 4px solid #E67E22;
+            white-space: nowrap;
+        }
+        .toast-notify.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+        @media (max-width: 640px) {
+            .toast-notify { white-space: normal; text-align: center; width: 90%; font-size: 0.75rem; padding: 10px 16px; }
+        }
+
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 85vh;
+            background: #FAF3E0;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&auto=format');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(4px);
+            transform: scale(1.05);
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero-left {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(2px);
+            border-radius: 30px;
+            margin: 40px auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-left h1 {
+            font-size: 58px;
+            line-height: 1.2;
+            font-family: Georgia, serif;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .gold {
+            color: #E67E22;
+            font-style: italic;
+        }
+
+        .hero-left p {
+            font-size: 1.2rem;
+            color: #F5E6D3;
+            margin-bottom: 40px;
+            max-width: 90%;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background: #E67E22;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            transition: 0.2s;
+            border: 2px solid #E67E22;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #D35400;
+            border-color: #D35400;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #E67E22;
+            color: #FFFFFF;
+        }
+
+        .btn-outline:hover {
+            background: #E67E22;
+            color: #fff;
+        }
+
+        .review-stars {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(232, 221, 206, 0.5);
+            text-align: center;
+        }
+
+        .stars {
+            color: #E9C46A;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 1rem;
+            color: #F5E6D3;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .review-author {
+            font-size: 0.85rem;
+            color: #E8DDCE;
+        }
+
+        .featured {
+            padding: 70px 60px;
+            background: #FDF8F0;
+        }
+
+        .featured-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #E8DDCE;
+            padding-bottom: 20px;
+        }
+
+        .featured-header h2 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #2C2A29;
+        }
+
+        .view-all-link {
+            color: #FFFFFF;
+            background: #E67E22;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+            display: inline-block;
+            letter-spacing: 0.8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border: none;
+            cursor: pointer;
+        }
+
+        .view-all-link:hover {
+            background: #D35400;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(230, 126, 34, 0.3);
+            color: #FFFFFF;
+        }
+
+        .featured-description {
+            color: #6B6256;
+            margin-bottom: 40px;
+            font-size: 1rem;
+            max-width: 70%;
+        }
+
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .table-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .table-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 1.2rem 1.3rem 1.3rem;
+        }
+
+        .table-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .table-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            font-family: 'Georgia', serif;
+            color: #2C2A29;
+        }
+
+        .price-tag {
+            background: #E67E2220;
+            color: #D35400;
+            font-weight: bold;
+            font-size: 0.85rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            border: 1px solid #E67E2260;
+        }
+
+        .table-location {
+            display: inline-block;
+            background: #F0EDE5;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: #6A4E2E;
+            margin-bottom: 0.6rem;
+        }
+
+        .description-text {
+            font-size: 0.85rem;
+            line-height: 1.45;
+            color: #5A4C3C;
+            margin: 0.7rem 0 0.8rem;
+            border-left: 2px solid #E67E22;
+            padding-left: 0.8rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .guest-details {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: #9B8A74;
+            font-weight: 500;
+        }
+
+        .btn-explore {
+            background: #E67E22;
+            border: none;
+            padding: 0.55rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-explore:hover {
+            background: #D35400;
+            transform: scale(0.96);
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4);
+        }
+
+        .about-section {
+            padding: 70px 60px;
+            background: #F9F2E8;
+        }
+
+        .about-section h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            font-weight: 600;
+            text-align: center;
+            color: #2C2A29;
+        }
+
+        .story-grid {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .story-card {
+            flex: 1;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .story-card .card-text {
+            padding: 35px;
+        }
+
+        .story-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .story-card h3 {
+            font-size: 26px;
+            margin-bottom: 18px;
+        }
+
+        .feature-badges {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            text-align: center;
+            flex: 1;
+            min-width: 180px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 16px;
+        }
+
+        .badge h4 {
+            font-size: 20px;
+            margin: 12px 0 8px;
+            color: #E67E22;
+        }
+
+        .contact-section {
+            padding: 70px 60px;
+            background: #FAF3E0;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 60px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-details {
+            flex: 1;
+            background: #fff;
+            padding: 35px;
+            border-radius: 24px;
+        }
+
+        .contact-details h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info-block {
+            margin: 25px 0;
+            padding: 15px 0;
+            border-top: 1px solid #E8DDCE;
+            border-bottom: 1px solid #E8DDCE;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #E8DDCE;
+        }
+
+        .faq-form {
+            flex: 1;
+            background: #fff;
+            padding: 35px;
+            border-radius: 24px;
+        }
+
+        .faq-form input,
+        .faq-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            border-radius: 40px;
+            border: 1px solid #E2D5C5;
+            font-family: Georgia, serif;
+        }
+
+        .faq-form textarea {
+            border-radius: 20px;
+        }
+
+        .faq-form button {
+            padding: 12px 28px;
+            background: #2C2A29;
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        .faq-form button:hover {
+            background: #E67E22;
+        }
+
+        .footer {
+            background: #2C2A29;
+            color: #E8DDCE;
+            padding: 50px 60px 30px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: #E67E22;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li a {
+            color: #E8DDCE;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .footer-section ul li a:hover {
+            color: #E67E22;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 25px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 1.3rem;
+            color: #E8DDCE;
+        }
+
+        .social-links a:hover {
+            background: #E67E22;
+            color: #2C2A29;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #4A4238;
+        }
+
+        @media (max-width: 1000px) {
+            body { padding-top: 70px; }
+            .hero-left h1 { font-size: 42px; }
+            .featured { padding: 50px 30px; }
+            .tables-grid { grid-template-columns: 1fr; }
+            .featured-description { max-width: 100%; }
+            .about-section, .contact-section { padding: 50px 30px; }
+            .secondary-nav { top: 70px; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding-top: 70px; }
+            .hero-left h1 { font-size: 32px; }
+            .social-links a { width: 35px; height: 35px; font-size: 1.1rem; }
+            .secondary-nav { display: flex; flex-wrap: wrap; gap: 20px; top: 70px; }
+            .main-header { padding: 15px 20px; }
+            .logo-text h1 { font-size: 22px; }
+            .header-nav { gap: 12px; flex-wrap: wrap; justify-content: center; }
+            .logout-btn-header { padding: 4px 12px; font-size: 0.7rem !important; }
+        }
+
+        @media (min-width: 1001px) {
+            .secondary-nav { display: none; }
+        }
+
+        .main-content {
+            display: none;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-text">
+                    <h1>G&M RESTAURANT</h1>
+                    <p>EST. 2018 • FINE DINING</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-nav">
+                    <a href="Home page.html">Home</a>
+                    <a href="Table page.html">Tables</a>
+                    <a href="Reservation page.html">Reservation</a>
+                    <a href="Reservation History.html">History</a>
+                    <a id="logoutBtnHeader" class="logout-btn-header" style="display: none;">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Secondary Navigation for Mobile/Tablet -->
+    <div class="secondary-nav">
+        <a href="Home page.html">Home</a>
+        <a href="Table page.html">Tables</a>
+        <a href="Reservation page.html">Reservation</a>
+        <a href="Reservation History.html">History</a>
+        <a id="logoutBtnMobile" class="logout-mobile" style="display: none;">Logout</a>
+    </div>
+
+    <!-- LOGIN/SIGNUP OVERLAY -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-modal">
+            <div id="loginFormContainer" class="auth-form active-form">
+                <h2>Welcome Back</h2>
+                <div class="gold-text">SIGN IN TO RESERVE YOUR TABLE</div>
+                <form id="loginForm">
+                    <input type="text" id="loginFullName" placeholder="Full Name" autocomplete="off" required>
+                    <div class="password-wrapper">
+                        <input type="password" id="loginPassword" placeholder="Password" autocomplete="off" required>
+                        <button type="button" class="toggle-password" data-target="loginPassword">👁️</button>
+                    </div>
+                    <div id="loginErrorMsg" class="error-msg"></div>
+                    <button type="submit" class="auth-btn">LOGIN TO ACCOUNT</button>
+                </form>
+                <div class="switch-text">
+                    Don't have an account? <button type="button" class="switch-link" id="switchToSignup">Create Account</button>
+                </div>
+            </div>
+
+            <div id="signupFormContainer" class="auth-form">
+                <h2>Create Account</h2>
+                <div class="gold-text">JOIN G&M RESTAURANT FAMILY</div>
+                <form id="signupForm">
+                    <input type="text" id="signupFullName" placeholder="Full Name" autocomplete="off" required>
+                    <input type="email" id="signupEmail" placeholder="Email Address" autocomplete="off" required>
+                    <div class="password-wrapper">
+                        <input type="password" id="signupPassword" placeholder="Password (min. 4 characters)" autocomplete="off" required>
+                        <button type="button" class="toggle-password" data-target="signupPassword">👁️</button>
+                    </div>
+                    <div class="password-wrapper">
+                        <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" autocomplete="off" required>
+                        <button type="button" class="toggle-password" data-target="signupConfirmPassword">👁️</button>
+                    </div>
+                    <div id="signupErrorMsg" class="error-msg"></div>
+                    <div id="signupSuccessMsg" class="success-msg"></div>
+                    <button type="submit" class="auth-btn">CREATE ACCOUNT</button>
+                </form>
+                <div class="switch-text">
+                    Already have an account? <button type="button" class="switch-link" id="switchToLogin">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainContent" class="main-content">
+        <div class="hero">
+            <div class="hero-left">
+                <h1>Where Every Meal <span class="gold">Becomes a Memory</span></h1>
+                <p>Experience exquisite dining in an intimate atmosphere crafted for unforgettable moments.</p>
+                <div class="btn-group">
+                    <a href="Table page.html" class="btn">BROWSE TABLES</a>
+                    <a href="Reservation page.html" class="btn btn-outline">MAKE A RESERVATION</a>
+                </div>
+                <div class="review-stars">
+                    <div class="stars">★★★★★</div>
+                    <div class="review-text">"An absolutely magical evening. The ambiance, the food, and the service were all beyond perfection."</div>
+                    <div class="review-author">— Sarah & James, Anniversary Dinner</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="featured">
+            <div class="featured-header">
+                <h2>FEATURED DINING EXPERIENCES</h2>
+                <a href="Table page.html" class="view-all-link">VIEW ALL TABLES →</a>
+            </div>
+            <p class="featured-description">Discover our most sought-after dining experiences, each offering a unique ambiance and unforgettable moments. Prices shown per table reservation.</p>
+            <div class="tables-grid" id="featuredTablesGrid"></div>
+        </div>
+
+        <div class="about-section"><h2>OUR STORY</h2><div class="story-grid"><div class="story-card"><img src="https://images.squarespace-cdn.com/content/v1/56a2785c69a91af45e06a188/ed21d713-f50e-46cc-a4e8-a546e3c79254/Restaurant+Memorable+Customers+-+Welcoming+Atmosphere.png" alt="Restaurant"><div class="card-text"><h3>Crafting Memories Since 2018</h3><p>Founded by culinary visionaries Giorgio and Maria, G&M Restaurant has been redefining fine dining.</p></div></div><div class="story-card"><img src="https://media.gettyimages.com/id/518495009/photo/laughing-friends-in-restaurant-eating-dessert.jpg?s=612x612&w=0&k=20&c=rbh6NeA2JGHVeq_2li3_DrXn_OCX8bRsNlWXvBKRt58=" alt="Chef"><div class="card-text"><h3>Our Philosophy</h3><p>We believe dining is about connection, celebration, and creating moments that linger in your heart.</p></div></div></div><div class="feature-badges"><div class="badge"><h4>Award-Winning Chefs</h4><p>Michelin-starred experience.<br>One Star: High-quality cooking, worth a stop.<br>Two Stars: Excellent cooking, worth a detour.<br>Three Stars: Exceptional cuisine, worth a special journey.</p></div><div class="badge"><h4>QUOTES</h4><p>"Do not wait for the perfect moment to refill the bread basket. Take the moment and make it perfect."</p><br>— Adapted from William Butler Yeats</div><div class="badge"><h4>Personalized Service</h4><p>Your glass never empties, your needs never wait, and your comfort never goes unnoticed.</p></div></div></div>
+
+        <div class="contact-section"><h2 style="font-size:36px; text-align:center;">GET IN TOUCH</h2><p style="text-align:center; margin-bottom:40px;">Visit Us Today — Ready to experience exceptional dining?</p><div class="contact-container"><div class="contact-details"><h3>Contact Information</h3><p><strong>📍 Location</strong><br>Zone 3 Maximo Velez Street<br>Cagayan De Oro City</p><div class="contact-info-block"><p><strong>📞 Phone</strong><br>Reservations: (555) 123-4567</p></div><div class="hours-list"><p><strong>🕒 Hours</strong></p><div class="hours-row"><span>Dinner:</span><span>5:00 PM – 10:00 PM</span></div><div class="hours-row"><span>Lunch:</span><span>11:30 AM – 2:30 PM</span></div></div></div><div class="faq-form"><h3>Send us a Message</h3><form id="contactFormMain"><input type="text" placeholder="FULL NAME" required><input type="email" placeholder="EMAIL" required><textarea rows="5" placeholder="Tell us about your inquiry..."></textarea><button type="submit">SEND MESSAGE</button></form></div></div></div>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section"><h4>G&M Restaurant</h4><p>Fine dining excellence since 2018. Where every meal becomes a cherished memory through exceptional cuisine and warm hospitality.</p></div>
+                <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="Home page.html">Home</a></li><li><a href="Table page.html">Browse Tables</a></li><li><a href="Reservation page.html">Reservation</a></li><li><a href="Reservation History.html">History</a></li></ul></div>
+                <div class="footer-section"><h4>Contact Info</h4><p>📍 Zone 3 Maximo Velez Street<br>Cagayan De Oro City</p><p>📞 (555) 123-4567</p><p>✉️ reservations@gmrestaurant.com</p></div>
+                <div class="footer-section"><h4>Follow Us</h4><div class="social-links"><a href="#" target="_blank">📘</a><a href="#" target="_blank">📷</a><a href="#" target="_blank">🐦</a></div><p style="margin-top: 15px;">Join us for an unforgettable dining journey.</p></div>
+            </div>
+            <div class="footer-bottom"><p>© 2026 G&M Restaurant — Fine Dining Since 2018. All Rights Reserved. | Where Every Meal Becomes a Memory</p></div>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast-notify"></div>
+
+    <script>
+        const featuredTablesList = [
+            { id: 101, name: "Main Dining", type: "main", locationLabel: "Main Floor", price: "₱1,500", desc: "Elegant tables in our spacious main dining area, perfect for intimate dinners.", bgImage: "https://mitylite.com/wp-content/uploads/2025/10/ML_RestaurantLayouts-blog_featured.jpg", guestInfo: "2-8 guests" },
+            { id: 102, name: "Window Seat", type: "window", locationLabel: "Window Side", price: "₱1,250", desc: "Prime window-side seating offering stunning city views and natural light.", bgImage: "http://www.thepottedboxwood.com/wp-content/uploads/2015/10/Blue-room-dining-room-window-seat-via-Elle-Decor.png", guestInfo: "2-6 guests" },
+            { id: 103, name: "Outside Terrace", type: "terrace", locationLabel: "Outdoor Terrace", price: "₱1,350", desc: "Al fresco dining on our charming outdoor terrace, surrounded by greenery.", bgImage: "https://images.squarespace-cdn.com/content/v1/5c366aecec4eb74ac5a2e0a5/1657544754133-XPAG7H7PF449HT0IGVSK/Malmaison+York+outdoor+dining+terrace+canopy.jpg", guestInfo: "2-4 guests" },
+            { id: 104, name: "Private Dining", type: "private", locationLabel: "Private Zone", price: "₱2,200", desc: "Exclusive private dining room for special celebrations and business meetings.", bgImage: "https://www.insidehook.com/wp-content/uploads/2024/08/funke.jpg?w=1500&resize=1500,1001", guestInfo: "6-12 guests" },
+            { id: 105, name: "Bar Lounge", type: "bar", locationLabel: "Bar Area", price: "₱950", desc: "Cozy high-top seating perfect for drinks, appetizers, and social gatherings.", bgImage: "https://sentientfurniture.com/wp-content/uploads/2019/12/custom_hotel_restaurant_furniture_Zentan-1-scaled.jpg", guestInfo: "2-4 guests" },
+            { id: 106, name: "Banquet Hall", type: "banquet", locationLabel: "Grand Hall", price: "₱3,500", desc: "Spacious banquet hall with majestic chandeliers, perfect for large groups.", bgImage: "https://t3.ftcdn.net/jpg/18/51/38/82/360_F_1851388226_Uavn3SHuO1gnpnXLQ1mAa2odyYcwmZ5t.jpg", guestInfo: "12-30 guests" }
+        ];
+
+        function escapeHtml(str) { 
+            if (!str) return ''; 
+            return str.replace(/[&<>]/g, function(m) { 
+                if (m === '&') return '&amp;'; 
+                if (m === '<') return '&lt;'; 
+                if (m === '>') return '&gt;'; 
+                return m; 
+            }); 
+        }
+
+        function renderFeaturedTables() {
+            const container = document.getElementById('featuredTablesGrid');
+            if (!container) return;
+            let cardsHTML = "";
+            featuredTablesList.forEach(table => {
+                cardsHTML += `
+                    <div class="table-card">
+                        <div class="card-img" style="background-image: url('${table.bgImage}'); background-size: cover; background-position: center;"></div>
+                        <div class="card-content">
+                            <div class="table-title-row">
+                                <span class="table-name">${escapeHtml(table.name)}</span>
+                                <span class="price-tag">${escapeHtml(table.price)}</span>
+                            </div>
+                            <div class="table-location">📍 ${escapeHtml(table.locationLabel)}</div>
+                            <div class="description-text">${escapeHtml(table.desc)}</div>
+                            <div class="card-footer">
+                                <div class="guest-details">
+                                    <span>👥 ${escapeHtml(table.guestInfo)}</span>
+                                    <span>🍽️ Full service</span>
+                                </div>
+                                <a href="Table page.html" class="btn-explore">Explore →</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = cardsHTML;
+        }
+
+        let users = JSON.parse(localStorage.getItem('gm_users')) || [];
+        function getLoggedInUser() { return sessionStorage.getItem('gm_logged_user'); }
+        function saveUsers() { localStorage.setItem('gm_users', JSON.stringify(users)); }
+        function showToast(msg) { let t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
+
+        // Logout function
+        function performLogout() {
+            sessionStorage.removeItem('gm_logged_user');
+            sessionStorage.removeItem('gm_selected_table');
+            showToast('🔓 You have been logged out successfully.');
+            setTimeout(() => {
+                window.location.reload();
+            }, 800);
+        }
+
+        function updateLogoutButtons() {
+            const isLoggedIn = !!getLoggedInUser();
+            const logoutHeader = document.getElementById('logoutBtnHeader');
+            const logoutMobile = document.getElementById('logoutBtnMobile');
+            if (logoutHeader) logoutHeader.style.display = isLoggedIn ? 'inline-block' : 'none';
+            if (logoutMobile) logoutMobile.style.display = isLoggedIn ? 'inline-block' : 'none';
+        }
+
+        document.querySelectorAll('.toggle-password').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const target = document.getElementById(this.getAttribute('data-target'));
+                if (target) {
+                    const type = target.type === 'password' ? 'text' : 'password';
+                    target.type = type;
+                    this.textContent = type === 'password' ? '👁️' : '🙈';
+                }
+            });
+        });
+
+        const loginOverlay = document.getElementById('loginOverlay');
+        const mainContent = document.getElementById('mainContent');
+        const loginContainer = document.getElementById('loginFormContainer');
+        const signupContainer = document.getElementById('signupFormContainer');
+
+        function switchToLogin() { loginContainer.classList.add('active-form'); signupContainer.classList.remove('active-form'); document.getElementById('loginErrorMsg').style.display = 'none'; document.getElementById('signupErrorMsg').style.display = 'none'; document.getElementById('signupSuccessMsg').style.display = 'none'; }
+        function switchToSignup() { loginContainer.classList.remove('active-form'); signupContainer.classList.add('active-form'); document.getElementById('loginErrorMsg').style.display = 'none'; document.getElementById('signupErrorMsg').style.display = 'none'; document.getElementById('signupSuccessMsg').style.display = 'none'; }
+        document.getElementById('switchToSignup').addEventListener('click', switchToSignup);
+        document.getElementById('switchToLogin').addEventListener('click', switchToLogin);
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('signupFullName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupConfirmPassword').value;
+            const errDiv = document.getElementById('signupErrorMsg');
+            const sucDiv = document.getElementById('signupSuccessMsg');
+            errDiv.style.display = 'none'; sucDiv.style.display = 'none';
+            if (!fullName || !email || !password || !confirm) { errDiv.textContent = '❌ All fields required.'; errDiv.style.display = 'block'; return; }
+            if (password.length < 4) { errDiv.textContent = '❌ Password must be at least 4 characters.'; errDiv.style.display = 'block'; return; }
+            if (password !== confirm) { errDiv.textContent = '❌ Passwords do not match.'; errDiv.style.display = 'block'; return; }
+            if (users.some(u => u.fullName.toLowerCase() === fullName.toLowerCase())) { errDiv.textContent = '❌ Name already registered.'; errDiv.style.display = 'block'; return; }
+            users.push({ fullName, email, password, createdAt: new Date().toISOString() });
+            saveUsers();
+            sucDiv.textContent = '✅ Account created! Please login.'; sucDiv.style.display = 'block';
+            document.getElementById('signupFullName').value = ''; document.getElementById('signupEmail').value = ''; document.getElementById('signupPassword').value = ''; document.getElementById('signupConfirmPassword').value = '';
+            setTimeout(() => { switchToLogin(); sucDiv.style.display = 'none'; }, 1500);
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('loginFullName').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errDiv = document.getElementById('loginErrorMsg');
+            errDiv.style.display = 'none';
+            if (!fullName || !password) { errDiv.textContent = '❌ Enter name and password.'; errDiv.style.display = 'block'; return; }
+            const user = users.find(u => u.fullName.toLowerCase() === fullName.toLowerCase() && u.password === password);
+            if (user) {
+                sessionStorage.setItem('gm_logged_user', user.fullName);
+                loginOverlay.style.display = 'none';
+                mainContent.style.display = 'block';
+                updateLogoutButtons();
+            } else {
+                const exists = users.some(u => u.fullName.toLowerCase() === fullName.toLowerCase());
+                errDiv.textContent = exists ? '❌ Incorrect password.' : '❌ Account not found. Please SIGN UP first.';
+                errDiv.style.display = 'block';
+            }
+        });
+
+        document.getElementById('contactFormMain').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert(`📩 Your message has been sent to G&M Restaurant! We'll respond within 24 hours.`);
+            e.target.reset();
+        });
+
+        // Attach logout event listeners
+        document.getElementById('logoutBtnHeader')?.addEventListener('click', performLogout);
+        document.getElementById('logoutBtnMobile')?.addEventListener('click', performLogout);
+
+        (function checkLogin() {
+            const logged = sessionStorage.getItem('gm_logged_user');
+            if (logged && users.some(u => u.fullName === logged)) {
+                loginOverlay.style.display = 'none';
+                mainContent.style.display = 'block';
+                updateLogoutButtons();
+            } else {
+                loginOverlay.style.display = 'flex';
+                mainContent.style.display = 'none';
+                switchToLogin();
+                updateLogoutButtons();
+            }
+            renderFeaturedTables();
+        })();
+    </script>
+</body>
+</html>
